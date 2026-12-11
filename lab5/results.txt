@@ -1,0 +1,64 @@
+========================================================================
+Lab 5.  image 512x768, kernel (19, 19) sum 1.000000000000, seed 0
+crop rows 192:320, cols 96:224  (same crop as the Lab 4 report)
+RMSE of y against x_true: 0.047538
+========================================================================
+
+--- checks ---
+DFT forward vs lab3.forward (Task 7a)   8.882e-16
+DFT adjoint vs lab3.adjoint             7.772e-16
+prox_data stationarity (relative)       1.845e-15
+QGGMRF prox grad: analytic vs autograd  3.320e-16
+
+--- D1, Task 7b ---
+RMSE against x_true:  y 0.047538, F(y) sp=0.01 0.046786, F(y) sp=1.0 0.197697
+data misfit ||A u - y||_rms:  y 0.023445, F(y) sp=0.01 0.022805, F(y) sp=1.0 0.002292
+
+--- Part B: the direct Lab 4 MAP (the D3 reference) ---
+  [cached] map
+  [cached] map50
+MAP at 400 iters: RMSE 0.029639, cost 2.041416e+05  (0s)
+MAP at 50 iters (the Lab 4 R2 submission): RMSE 0.029907, cost 2.041483e+05
+RMS difference between the 50-iteration and converged MAP: 7.694e-04
+
+--- Part C: D3 and D4, PnP-ADMM with the QGGMRF proximal map ---
+  [cached] pnp_sp0.025
+sigma_p=0.025  prior weight sn^2/sp^2=4.00  RMSE 0.036818  RMS vs MAP 1.691e-02  residual 1.660e-09  (0s)
+  [cached] pnp_sp0.05
+sigma_p=0.05   prior weight sn^2/sp^2=1.00  RMSE 0.029639  RMS vs MAP 1.638e-07  residual 2.655e-09  (0s)
+  [cached] pnp_sp0.1
+sigma_p=0.1    prior weight sn^2/sp^2=0.25  RMSE 0.048077  RMS vs MAP 3.672e-02  residual 1.677e-11  (0s)
+
+--- D9 question 2: inner-iteration experiment ---
+  [cached] pnp_inner10
+inner_iters=10  final residual 2.845e-09  RMSE 0.029639  RMS vs MAP 1.774e-07
+inner_iters=20  final residual 2.655e-09  RMSE 0.029639  RMS vs MAP 1.638e-07
+
+--- Part C: warm start against cold start (D9 question 2) ---
+  [cached] pnp_cold10
+cold start, inner=10  residual 3.270e-09  RMSE 0.029499  RMS vs MAP 3.705e-04
+  [cached] pnp_cold20
+cold start, inner=20  residual 2.685e-09  RMSE 0.029632  RMS vs MAP 1.745e-05
+
+--- Part C: the mean denoiser (D9 question 4) ---
+  [cached] mean_denoiser
+residual 3.900e-01 -> 4.272e-14;  final image constant at 0.430221 (std 1.8e-14), RMSE 0.186068
+
+========================================================================
+Part D: DRUNet loaded
+========================================================================
+PnP-PG stability bound sqrt(2)*sigma_w = 0.02828
+
+--- D5: PnP-ADMM with DRUNet ---
+RMSE 0.019391  final residual 7.669e-05
+
+--- D6: the DRUNet sigma_p sweep ---
+sigma_p=0.025  RMSE 0.024630  residual 1.167e-04
+sigma_p=0.05   RMSE 0.019391  residual 7.669e-05
+sigma_p=0.1    RMSE 0.148441  residual 9.114e-05
+
+--- D7 and D8: proximal-gradient PnP ---
+D7  sigma_p=0.05, sigma_n=0.03, ratio 0.360, sigma_p<=sqrt(2)sigma_w: False
+      residual 1.039e-01 -> 1.430e+00  (x13.8)   RMSE 10710.983815
+D8  sigma_p=0.025, sigma_n=0.015, ratio 0.360, sigma_p<=sqrt(2)sigma_w: True
+      residual 3.632e-02 -> 6.223e-04  (x0.0171)   RMSE 0.022823
