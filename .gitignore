@@ -1,1 +1,10 @@
 *Zone.Identifier
+__pycache__/
+*.pyc
+lab*/cache/
+*.pgm
+*.pt
+*.aux
+*.fdb_latexmk
+*.fls
+*.synctex.gz
